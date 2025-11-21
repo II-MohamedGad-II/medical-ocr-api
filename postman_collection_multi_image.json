@@ -1,0 +1,248 @@
+{
+  "info": {
+    "name": "Medical OCR API - Multi-Image Enhanced",
+    "description": "Collection for testing the enhanced Medical OCR API with multiple image support",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "OPTIONS",
+        "header": [],
+        "url": {
+          "raw": "https://l0i2widbj1.execute-api.us-east-1.amazonaws.com/prod/process-image",
+          "protocol": "https",
+          "host": [
+            "l0i2widbj1",
+            "execute-api",
+            "us-east-1",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "prod",
+            "process-image"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Process Multiple Images - URLs",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"image_urls\": [\n    \"https://dime-stage-emr.s3.eu-west-3.amazonaws.com/uploads/b26f41c1-300f-4501-a30f-b0d802603d94?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAZKZ6RK6TEKAMSD4Z%2F20251017%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20251017T060641Z&X-Amz-Expires=518400&X-Amz-Signature=eece057b60c4a97171ed23f981204f4016595b865ad122595abcf1a0383e36ab&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\n    \"https://dime-stage-emr.s3.eu-west-3.amazonaws.com/uploads/b26f41c1-300f-4501-a30f-b0d802603d94?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAZKZ6RK6TEKAMSD4Z%2F20251017%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20251017T060641Z&X-Amz-Expires=518400&X-Amz-Signature=eece057b60c4a97171ed23f981204f4016595b865ad122595abcf1a0383e36ab&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://l0i2widbj1.execute-api.us-east-1.amazonaws.com/prod/process-image",
+          "protocol": "https",
+          "host": [
+            "l0i2widbj1",
+            "execute-api",
+            "us-east-1",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "prod",
+            "process-image"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Process Single Image - URL (Legacy)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"image_url\": \"https://dime-stage-emr.s3.eu-west-3.amazonaws.com/uploads/b26f41c1-300f-4501-a30f-b0d802603d94?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAZKZ6RK6TEKAMSD4Z%2F20251017%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20251017T060641Z&X-Amz-Expires=518400&X-Amz-Signature=eece057b60c4a97171ed23f981204f4016595b865ad122595abcf1a0383e36ab&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://l0i2widbj1.execute-api.us-east-1.amazonaws.com/prod/process-image",
+          "protocol": "https",
+          "host": [
+            "l0i2widbj1",
+            "execute-api",
+            "us-east-1",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "prod",
+            "process-image"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Process Single Image - Base64 (Legacy)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"image_base64\": \"REPLACE_WITH_YOUR_BASE64_DATA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://l0i2widbj1.execute-api.us-east-1.amazonaws.com/prod/process-image",
+          "protocol": "https",
+          "host": [
+            "l0i2widbj1",
+            "execute-api",
+            "us-east-1",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "prod",
+            "process-image"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Test Error - Empty Array",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"image_urls\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://l0i2widbj1.execute-api.us-east-1.amazonaws.com/prod/process-image",
+          "protocol": "https",
+          "host": [
+            "l0i2widbj1",
+            "execute-api",
+            "us-east-1",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "prod",
+            "process-image"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Test Error - Too Many Images",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"image_urls\": [\n    \"https://example.com/image1.jpg\",\n    \"https://example.com/image2.jpg\",\n    \"https://example.com/image3.jpg\",\n    \"https://example.com/image4.jpg\",\n    \"https://example.com/image5.jpg\",\n    \"https://example.com/image6.jpg\",\n    \"https://example.com/image7.jpg\",\n    \"https://example.com/image8.jpg\",\n    \"https://example.com/image9.jpg\",\n    \"https://example.com/image10.jpg\",\n    \"https://example.com/image11.jpg\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://l0i2widbj1.execute-api.us-east-1.amazonaws.com/prod/process-image",
+          "protocol": "https",
+          "host": [
+            "l0i2widbj1",
+            "execute-api",
+            "us-east-1",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "prod",
+            "process-image"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Test Error - Invalid Payload",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"invalid_field\": \"test_value\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://l0i2widbj1.execute-api.us-east-1.amazonaws.com/prod/process-image",
+          "protocol": "https",
+          "host": [
+            "l0i2widbj1",
+            "execute-api",
+            "us-east-1",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "prod",
+            "process-image"
+          ]
+        }
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,54 @@
+service: medical-ocr-api-multi-image
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: python3.11
+  stage: ${opt:stage, 'prod'}
+  region: ${opt:region, 'us-east-1'}
+  timeout: 300
+  memorySize: 1024
+  environment:
+    AWS_REGION: ${self:provider.region}
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - logs:CreateLogGroup
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+          Resource: '*'
+        - Effect: Allow
+          Action:
+            - textract:DetectDocumentText
+          Resource: '*'
+
+functions:
+  processMedicalImages:
+    handler: lambda_function.lambda_handler
+    events:
+      - http:
+          path: /process-image
+          method: post
+          cors: true
+          contentHandling: CONVERT_TO_TEXT
+          response:
+            headers:
+              Access-Control-Allow-Origin: "'*'"
+              Access-Control-Allow-Headers: "'Content-Type'"
+              Access-Control-Allow-Methods: "'POST, OPTIONS'"
+
+plugins:
+  - serverless-python-requirements
+
+custom:
+  pythonRequirements:
+    dockerizePip: true
+    slim: true
+    strip: false
+    noDeps:
+      - boto3
+      - botocore
+

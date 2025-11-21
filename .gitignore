@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# AWS
+*.zip
+deployment/package/
+deployment/lambda_deployment.zip
+deployment/fixed-deployment/
+
+# Environment variables
+.env
+*.pem
+*.key
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+package-lock.json
+
+# Logs
+*.log
+
+# Sensitive data
+trust-policy.json
+api-gateway-config.json
+api-gateway-update.json
+patch-ops.json
